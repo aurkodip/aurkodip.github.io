@@ -22,39 +22,39 @@ reveals.forEach((el, i) => {
 const translations = {
   en: {
     nav_work: "Work",
-    nav_services: "Services",
+    nav_services: "Capabilities",
     nav_pedigree: "Approach",
     nav_experience: "Experience",
     nav_skills: "Stack",
-    nav_book_call: "Start a Project",
-    hero_badge: "Available for Engagements · Kolkata, IN / Global Remote",
-    hero_headline: "Engineering Mission-Critical Mobile Systems, Enterprise Solutions &amp; Intelligent Products",
-    hero_desc: "Mobile solutions architect (Kotlin, KMP, Flutter) with expertise in Spring Boot &amp; FastAPI backend engineering. Bringing 12+ years of technical depth spanning native <strong>Android (Kotlin &amp; Jetpack Compose)</strong>, <strong>Flutter</strong>, <strong>Backend</strong>, <strong>Cloud</strong>, and enterprise <strong>SAP consulting</strong>.",
-    hero_cta_contact: "Schedule Discovery Call",
-    hero_cta_work: "View Featured Apps",
-    section_work: "Featured Mobile Work",
-    section_services: "Solutions &amp; Engineering Capabilities",
-    section_skills: "Technical Stack &amp; Toolkit",
+    nav_book_call: "Contact",
+    hero_badge: "Available for projects · Remote",
+    hero_headline: "Full Stack Cross Platform Application Developer",
+    hero_desc: "Over 12 years of software engineering experience across Android (Kotlin, Jetpack Compose), cross-platform Flutter, and backend services with Spring Boot and Python. Based in Kolkata, working worldwide.",
+    hero_cta_contact: "Get in Touch",
+    hero_cta_work: "View Work",
+    section_work: "Featured Projects",
+    section_services: "What I Do",
+    section_skills: "Technical Toolkit",
     skill_title_flutter: "Android (Kotlin) &amp; Flutter Mobile",
     skill_title_ai: "AI &amp; Machine Learning",
     skill_title_datascience: "Data Science &amp; Statistical Analytics",
     skill_title_backend: "Backend, APIs &amp; Cloud",
     skill_title_sap: "SAP &amp; Enterprise Architecture",
     skill_title_practices: "Engineering Practices &amp; Delivery",
-    section_experience: "Experience &amp; Trajectory",
+    section_experience: "Experience &amp; Education",
     exp_date_1: "Jul 2021 — Present",
-    exp_company_1: "Freelance",
-    exp_role_1: "Senior Mobile Engineer &amp; IT Consultant",
-    exp_desc_1: "Delivering specialized mobile engineering and solutions consulting for startups and enterprise clients. Primary focus on high-performance native Android applications with Kotlin and Jetpack Compose, secondary cross-platform delivery with Flutter, and robust backend microservices with Spring Boot and cloud architectures.",
+    exp_company_1: "Independent",
+    exp_role_1: "Solutions Architect",
+    exp_desc_1: "Engineering native Android and cross-platform Flutter applications for startups and product companies. Developing companion backend services and REST APIs with Spring Boot and Python.",
     exp_date_2: "Jan 2018 — Mar 2021 · 3 yrs 3 mos",
     exp_company_2: "Freelance",
     exp_role_2: "SAP Consultant",
-    exp_desc_2: "Independent SAP consulting covering implementation, customization, and optimization of SAP landscapes. Specialized in ABAP development, SAP Mobile, and functional modules (MM, EHS) for enterprise clients across industries.",
+    exp_desc_2: "Enterprise software consulting covering ABAP development, data integrations, and enterprise mobility solutions across diverse client environments.",
     exp_date_3: "Jan 2015 — Nov 2017 · 2 yrs 11 mos",
     exp_company_3: "Accenture",
     exp_role_3: "SAP Techno-Functional Consultant",
-    exp_desc_3: "Delivered SAP techno-functional consulting at Accenture, bridging technical ABAP development with functional module expertise. Worked on large-scale enterprise implementations, deepening skills in systems thinking, stakeholder management, and enterprise-grade delivery.",
-    section_education: "Academic Pedigree",
+    exp_desc_3: "Techno-functional consulting for enterprise software implementations. Worked on complex systems, integrations, and large-scale deployments.",
+    section_education: "Academic Foundation",
     edu_badge_1: "Postgraduate",
     edu_degree_1: "Statistical Methods &amp; Analytics",
     edu_institution_1: "Indian Statistical Institute, Kolkata",
@@ -63,11 +63,11 @@ const translations = {
     edu_degree_2: "Bachelor of Technology — Information Technology",
     edu_institution_2: "Bengal Institute of Technology, Kolkata",
     edu_period_2: "2010 — 2014",
-    contact_tagline: "Have an app idea? Let's engineer something <em>remarkable.</em>",
-    contact_sub: "Available for fractional mobile leadership, 0-to-1 MVP builds, and technical architecture advisory. Direct senior collaboration with zero agency overhead.",
+    contact_tagline: "Let's build something together.",
+    contact_sub: "Have an app project in mind, need technical advice, or want to collaborate? Feel free to reach out directly.",
     contact_linkedin: "↗ LinkedIn Profile",
     footer_location: "Kolkata, India · Available Worldwide",
-    footer_desc: "Solutions Architect | Kotlin · Spring · Flutter · Python · ERP"
+    footer_desc: "Solutions Architect · Android, Flutter &amp; Backend"
   },
   de: {
     nav_work: "Projekte",
@@ -401,7 +401,7 @@ function setLanguage(lang) {
   document.documentElement.lang = lang;
   localStorage.setItem('preferredLang', lang);
   if (langCurrent) langCurrent.textContent = lang.toUpperCase();
-  
+
   langOpts.forEach(opt => {
     if (opt.getAttribute('data-lang') === lang) {
       opt.classList.add('active');
@@ -456,3 +456,68 @@ function initScreenGallery(tabClass, slideClass, dataAttr) {
 initScreenGallery('.k2-tab', '.k2-deck-item', 'data-k2-screen');
 initScreenGallery('.aqua-tab', '.aqua-deck-item', 'data-aqua-screen');
 initScreenGallery('.viom-tab', '.viom-deck-item', 'data-viom-screen');
+
+// ==================== MOBILE NAVIGATION DRAWER CONTROLLER ====================
+(function initMobileNav() {
+  const toggleBtn = document.getElementById('mobileNavToggle');
+  const drawer = document.getElementById('mobileNavDrawer');
+  const backdrop = document.getElementById('mobileNavBackdrop');
+  if (!toggleBtn || !drawer) return;
+
+  function openMenu() {
+    toggleBtn.classList.add('active');
+    toggleBtn.setAttribute('aria-expanded', 'true');
+    drawer.classList.add('open');
+    drawer.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('nav-open');
+  }
+
+  function closeMenu() {
+    toggleBtn.classList.remove('active');
+    toggleBtn.setAttribute('aria-expanded', 'false');
+    drawer.classList.remove('open');
+    drawer.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('nav-open');
+  }
+
+  function toggleMenu() {
+    const isOpen = drawer.classList.contains('open');
+    if (isOpen) {
+      closeMenu();
+    } else {
+      openMenu();
+    }
+  }
+
+  toggleBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    toggleMenu();
+  });
+
+  if (backdrop) {
+    backdrop.addEventListener('click', closeMenu);
+  }
+
+  // Close when clicking any nav link inside drawer
+  const navLinks = drawer.querySelectorAll('.mobile-nav-link, .mobile-drawer-cta');
+  navLinks.forEach(link => {
+    link.addEventListener('click', () => {
+      closeMenu();
+    });
+  });
+
+  // Close on Escape key
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && drawer.classList.contains('open')) {
+      closeMenu();
+    }
+  });
+
+  // Close on desktop resize
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 860 && drawer.classList.contains('open')) {
+      closeMenu();
+    }
+  });
+})();
+
