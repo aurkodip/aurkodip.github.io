@@ -8,8 +8,39 @@
 
 	let { project }: Props = $props();
 
-	let activeScreen = $state<string | null>(null);
-	let selectedScreenId = $derived(activeScreen ?? project.screens?.[0]?.id ?? '');
+	const prefix = $derived(project.id === 'aquaplayer' ? 'aqua' : project.id);
+
+	let activeIndex = $state(0);
+
+	function goToIndex(idx: number) {
+		if (!project.screens || project.screens.length === 0) return;
+		activeIndex = (idx + project.screens.length) % project.screens.length;
+	}
+
+	function nextSlide() {
+		goToIndex(activeIndex + 1);
+	}
+
+	function prevSlide() {
+		goToIndex(activeIndex - 1);
+	}
+
+	// Touch swipe support
+	let touchStartX = 0;
+	let touchEndX = 0;
+
+	function handleTouchStart(e: TouchEvent) {
+		touchStartX = e.touches[0].clientX;
+	}
+
+	function handleTouchEnd(e: TouchEvent) {
+		touchEndX = e.changedTouches[0].clientX;
+		const diff = touchStartX - touchEndX;
+		if (Math.abs(diff) > 40) {
+			if (diff > 0) nextSlide();
+			else prevSlide();
+		}
+	}
 </script>
 
 <article class="case-grid-card" use:reveal>
@@ -19,44 +50,115 @@
 				<span class="vis-dot {project.dotColor}"></span>
 				<span class="vis-title">{project.subtitle}</span>
 			</div>
-			<span class="{project.id}-pill-tag">{project.pillTag}</span>
+			<span class="{prefix}-pill-tag">{project.pillTag}</span>
 		</div>
 
 		{#if project.screens && project.screens.length > 0}
 			<!-- Screen selection tabs -->
-			<div class="{project.id}-screen-tabs">
-				{#each project.screens as screen}
+			<div class="{prefix}-screen-tabs">
+				{#each project.screens as screen, idx}
 					<button
 						type="button"
-						class="{project.id}-tab"
-						class:active={selectedScreenId === screen.id}
-						onclick={() => (activeScreen = screen.id)}
+						class="{prefix}-tab"
+						class:active={activeIndex === idx}
+						onclick={() => (activeIndex = idx)}
 					>
 						<span class="tab-dot"></span> <span>{screen.tabLabel}</span>
 					</button>
 				{/each}
 			</div>
 
-			<!-- Device Stage & Phone Frame -->
-			<div class="{project.id}-device-stage">
-				<div class="{project.id}-phone-frame">
-					<div class="{project.id}-screen-deck">
-						{#each project.screens as screen}
-							<div
-								class="{project.id}-deck-item"
-								class:active={selectedScreenId === screen.id}
+			<!-- Device Stage & Phone Frame Carousel -->
+			<div class="{prefix}-device-stage">
+				<div class="{prefix}-phone-frame">
+					<!-- Carousel Viewport & Track -->
+					<div
+						class="carousel-viewport"
+						role="region"
+						aria-roledescription="carousel"
+						aria-label="{project.subtitle} screenshots"
+						ontouchstart={handleTouchStart}
+						ontouchend={handleTouchEnd}
+					>
+						<div
+							class="carousel-track"
+							style="transform: translateX(-{activeIndex * 100}%);"
+						>
+							{#each project.screens as screen, idx}
+								<div class="carousel-slide" class:active={activeIndex === idx}>
+									<img
+										src={screen.imageSrc}
+										alt={screen.altText}
+										class="{prefix}-phone-screenshot"
+										loading="lazy"
+										decoding="async"
+										width="280"
+										height="570"
+									/>
+								</div>
+							{/each}
+						</div>
+
+						<!-- Carousel Navigation Arrows -->
+						{#if project.screens.length > 1}
+							<button
+								type="button"
+								class="carousel-arrow prev"
+								aria-label="Previous screenshot"
+								onclick={(e) => {
+									e.stopPropagation();
+									prevSlide();
+								}}
 							>
-								<img
-									src={screen.imageSrc}
-									alt={screen.altText}
-									class="{project.id}-phone-screenshot"
-									loading="lazy"
-									decoding="async"
-									width="280"
-									height="570"
-								/>
+								<svg
+									width="14"
+									height="14"
+									viewBox="0 0 24 24"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="2.5"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+								>
+									<polyline points="15 18 9 12 15 6"></polyline>
+								</svg>
+							</button>
+							<button
+								type="button"
+								class="carousel-arrow next"
+								aria-label="Next screenshot"
+								onclick={(e) => {
+									e.stopPropagation();
+									nextSlide();
+								}}
+							>
+								<svg
+									width="14"
+									height="14"
+									viewBox="0 0 24 24"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="2.5"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+								>
+									<polyline points="9 18 15 12 9 6"></polyline>
+								</svg>
+							</button>
+
+							<!-- Carousel Indicator Dots -->
+							<div class="carousel-dots">
+								{#each project.screens as _, idx}
+									<button
+										type="button"
+										class="carousel-dot"
+										class:active={activeIndex === idx}
+										aria-label="Screenshot {idx + 1}"
+										onclick={() => (activeIndex = idx)}
+									></button>
+								{/each}
 							</div>
-						{/each}
+						{/if}
 					</div>
 				</div>
 			</div>
