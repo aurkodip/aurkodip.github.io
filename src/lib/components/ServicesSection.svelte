@@ -44,10 +44,10 @@
 					/ Google Play submissions.
 				</p>
 				<div class="svc-pills">
-					<span>Android &amp; iOS</span>
+					<span>Android & iOS</span>
 					<span>Flutter</span>
 					<span>Kotlin</span>
-					<span>Firebase &amp; Supabase</span>
+					<span>Firebase & Supabase</span>
 					<span>Payment Gateway</span>
 					<span>Store Publishing</span>
 				</div>
@@ -84,7 +84,7 @@
 					<span>Kotlin</span>
 					<span>Jetpack Compose</span>
 					<span>Clean Architecture</span>
-					<span>Coroutines &amp; Flow</span>
+					<span>Coroutines & Flow</span>
 					<span>Room Database</span>
 					<span>Offline-First</span>
 				</div>
@@ -109,9 +109,9 @@
 							<polyline points="12 6 12 12 16 14"></polyline>
 						</svg>
 					</div>
-					<span class="svc-tag">BACKEND &amp; ADVISORY</span>
+					<span class="svc-tag">BACKEND & ADVISORY</span>
 				</div>
-				<h3 class="svc-title">Codebase Audits &amp; Backend APIs</h3>
+				<h3 class="svc-title">Codebase Audits & Backend APIs</h3>
 				<p class="svc-desc">
 					Independent technical consulting backed by 12+ years of software engineering. Profiling UI
 					bottlenecks, upgrading legacy systems, and engineering clean REST APIs with Spring Boot and
@@ -142,7 +142,7 @@
 				</div>
 			</div>
 			<div class="css-group">
-				<span class="css-label">Backend &amp; Cloud</span>
+				<span class="css-label">Backend & Cloud</span>
 				<div class="css-tags">
 					<span class="sk-tag highlight">Spring Boot</span>
 					<span class="sk-tag highlight">FastAPI</span>
@@ -153,7 +153,7 @@
 				</div>
 			</div>
 			<div class="css-group">
-				<span class="css-label">Analytics &amp; ML</span>
+				<span class="css-label">Analytics & ML</span>
 				<div class="css-tags">
 					<span class="sk-tag highlight">ISI Kolkata Postgrad</span>
 					<span class="sk-tag highlight">TensorFlow Lite</span>

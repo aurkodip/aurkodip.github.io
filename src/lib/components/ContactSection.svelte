@@ -19,7 +19,7 @@
 				<div class="ecc-header">
 					<div class="ecc-badge">
 						<span class="status-pulse-dot"></span>
-						<span>Available for Projects &amp; Consulting</span>
+						<span>Available for Projects & Consulting</span>
 					</div>
 					<h3 class="ecc-title">Get in Touch</h3>
 					<p class="ecc-desc">Direct email to Arkadip. I typically respond within 24 hours.</p>

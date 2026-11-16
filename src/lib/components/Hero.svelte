@@ -78,13 +78,13 @@
 				</div>
 				<div class="hl-sep">/</div>
 				<div class="hl-item">
-					<span class="hl-val">Android &amp; Flutter</span>
+					<span class="hl-val">Android & Flutter</span>
 					<span class="hl-lbl">Mobile Core</span>
 				</div>
 				<div class="hl-sep">/</div>
 				<div class="hl-item">
-					<span class="hl-val">Spring &amp; Python</span>
-					<span class="hl-lbl">APIs &amp; Cloud</span>
+					<span class="hl-val">Spring & Python</span>
+					<span class="hl-lbl">APIs & Cloud</span>
 				</div>
 				<div class="hl-sep">/</div>
 				<div class="hl-item">
