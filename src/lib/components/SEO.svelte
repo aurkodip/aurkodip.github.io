@@ -42,7 +42,7 @@
 						name: 'Bengal Institute of Technology, Kolkata'
 					}
 				],
-				sameAs: ['https://www.linkedin.com/in/arkadip-dey', 'https://github.com/aurkodip'],
+				sameAs: ['https://www.linkedin.com/in/aurkodip/', 'https://github.com/aurkodip'],
 				knowsAbout: [
 					'Mobile Solutions Architecture',
 					'Native Android Development',
@@ -117,7 +117,7 @@
 	<meta property="og:locale" content="en_US" />
 	<meta property="profile:first_name" content="Arkadip" />
 	<meta property="profile:last_name" content="Dey" />
-	<meta property="profile:username" content="arkadip-dey" />
+	<meta property="profile:username" content="aurkodip" />
 
 	<!-- Twitter Card -->
 	<meta name="twitter:card" content="summary_large_image" />

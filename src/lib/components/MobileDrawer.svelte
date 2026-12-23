@@ -183,7 +183,7 @@
 					</svg>
 				</a>
 				<a
-					href="https://www.linkedin.com/in/arkadip-dey"
+					href="https://www.linkedin.com/in/aurkodip/"
 					target="_blank"
 					rel="noopener"
 					class="mds-btn"

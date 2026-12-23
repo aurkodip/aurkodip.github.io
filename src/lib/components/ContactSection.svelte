@@ -69,12 +69,12 @@
 						</svg>
 					</a>
 					<a
-						href="https://www.linkedin.com/in/arkadip-dey"
+						href="https://www.linkedin.com/in/aurkodip/"
 						target="_blank"
 						rel="noopener"
 						class="ecc-icon-btn btn-linkedin"
 						aria-label="Professional Network (LinkedIn)"
-						title="LinkedIn: linkedin.com/in/arkadip-dey"
+						title="LinkedIn: linkedin.com/in/aurkodip"
 					>
 						<svg
 							width="22"
